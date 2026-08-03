@@ -38,6 +38,21 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Root route
+app.get('/', (req, res) => {
+  res.json({
+    message: '🚀 AI GATE Coach API is running!',
+    status: 'OK',
+    endpoints: {
+      health: '/api/health',
+      tutor: '/api/ai/tutor',
+      syllabus: '/api/progress',
+      questions: '/api/questions'
+    },
+    timestamp: new Date().toISOString()
+  });
+});
+
 // Error handling
 app.use((err, req, res, next) => {
   console.error(err.stack);
