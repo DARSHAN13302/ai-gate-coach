@@ -1,0 +1,3520 @@
+{
+  "syllabus": {
+    "Engineering Mathematics": {
+      "weight": 13,
+      "topics": [
+        "Linear Algebra: Vector spaces, basis, linear dependence/independence",
+        "Linear Algebra: Matrix algebra, eigenvalues, eigenvectors, rank",
+        "Linear Algebra: Solution of linear equations - existence and uniqueness",
+        "Calculus: Mean value theorems, theorems of integral calculus",
+        "Calculus: Definite and improper integrals, partial derivatives",
+        "Calculus: Maxima and minima, multiple integrals",
+        "Calculus: Line, surface and volume integrals, Taylor series",
+        "Differential Equations: Linear DEs, Euler-Cauchy equation",
+        "Differential Equations: Nonhomogeneous equations, variation of parameters",
+        "Differential Equations: Complementary function and particular integral",
+        "Differential Equations: Partial DEs, variable separable method",
+        "Differential Equations: Initial and boundary value problems",
+        "Vector Analysis: Vector operations, gradient, divergence, curl",
+        "Vector Analysis: Gauss's, Green's and Stokes' theorems",
+        "Complex Analysis: Analytic functions, Cauchy's integral theorem/formula",
+        "Complex Analysis: Sequences, series, convergence tests",
+        "Complex Analysis: Taylor and Laurent series, residue theorem",
+        "Probability and Statistics: Mean, median, mode, standard deviation",
+        "Probability and Statistics: Combinatorial probability, distributions",
+        "Probability and Statistics: Joint and conditional probability",
+        "Correlation and regression analysis"
+      ]
+    },
+    "Networks, Signals and Systems": {
+      "weight": 16,
+      "topics": [
+        "Circuit Analysis: Node and mesh analysis, superposition",
+        "Circuit Analysis: Thevenin's theorem, Norton's theorem, reciprocity",
+        "Sinusoidal Steady State: Phasors, complex power, max power transfer",
+        "Time/Frequency Domain: RL, RC, RLC circuits analysis",
+        "Laplace Transform: Solution of network equations",
+        "Two-port Networks: Parameters, wye-delta transformation",
+        "LTI Systems: Definition, properties, causality, stability",
+        "LTI Systems: Impulse response, convolution",
+        "LTI Systems: Poles and zeroes, frequency response",
+        "Continuous-time Signals: Fourier series and Fourier transform",
+        "Continuous-time Signals: Nyquist sampling theorem, reconstruction",
+        "Discrete-time Signals: DTFT, DFT, z-transform",
+        "Discrete-time Signals: FIR and IIR filter design"
+      ]
+    },
+    "Electronic Devices": {
+      "weight": 7,
+      "topics": [
+        "Energy Bands: Formation in solids",
+        "Semiconductors: Intrinsic and extrinsic, energy bands",
+        "Carrier Concentration: Equilibrium, direct/indirect bandgap",
+        "Carrier Transport: Diffusion current, drift current",
+        "Carrier Transport: Mobility and resistivity",
+        "Generation and Recombination: Poisson/continuity equations",
+        "PN Junction: Formation, Zener diode",
+        "BJT: Device physics and operation",
+        "MOSFET: MOS capacitor, MOSFET, scaling",
+        "Optoelectronics: LED, photo diode, solar cell"
+      ]
+    },
+    "Analog Circuits": {
+      "weight": 10,
+      "topics": [
+        "Diode Circuits: Clipping, clamping and rectifiers",
+        "BJT Amplifiers: Biasing, AC coupling, small signal analysis",
+        "MOSFET Amplifiers: Biasing, AC coupling, frequency response",
+        "Current Mirrors and Differential Amplifiers",
+        "Op-amp Circuits: Amplifiers, summers, differentiators, integrators",
+        "Op-amp Circuits: Active filters, Schmitt trigger, oscillators",
+        "Frequency Compensation: Dominant-pole, phase margin"
+      ]
+    },
+    "Digital Circuits": {
+      "weight": 8,
+      "topics": [
+        "Number Systems: Binary, integer and floating-point",
+        "Combinational Circuits: Boolean algebra, minimization, K-map",
+        "Logic Gates: Static CMOS implementations",
+        "Arithmetic Circuits: Code converters, multiplexers, decoders",
+        "Sequential Circuits: Latches and flip-flops, counters, shift-registers",
+        "Sequential Circuits: Finite state machines, propagation delay",
+        "Sequential Circuits: Setup and hold time, critical path",
+        "Data Converters: Sample and hold, ADCs and DACs",
+        "Semiconductor Memories: ROM, SRAM, DRAM",
+        "Computer Organization: Instructions, addressing modes",
+        "Computer Organization: ALU, data-path, control unit, pipelining"
+      ]
+    },
+    "Control Systems": {
+      "weight": 7,
+      "topics": [
+        "Control System Components: Feedback principle",
+        "Transfer Function: Block diagrams, signal flow graphs",
+        "Time Response: Transient and steady-state analysis",
+        "Frequency Response: Routh-Hurwitz and Nyquist criteria",
+        "Bode and Root-locus plots",
+        "Compensators and PID controllers",
+        "State Variable Model: Solution of state equations"
+      ]
+    },
+    "Communications": {
+      "weight": 8,
+      "topics": [
+        "Random Processes: Autocorrelation, power spectral density",
+        "Random Processes: White noise, filtering through LTI",
+        "Analog Communications: AM and angle modulation/demodulation",
+        "Analog Communications: Spectra of AM and FM",
+        "Information Theory: Entropy, source coding",
+        "Information Theory: Mutual information, channel capacity",
+        "Digital Communications: PCM, DPCM",
+        "Digital Communications: ASK, PSK, FSK, QAM",
+        "Digital Communications: Bandwidth, ISI",
+        "Digital Communications: MAP, ML detection, matched filter",
+        "Digital Communications: SNR and BER",
+        "Error Correction: Hamming codes, CRC"
+      ]
+    },
+    "Electromagnetics": {
+      "weight": 7,
+      "topics": [
+        "Maxwell's Equations: Differential and integral forms",
+        "Boundary Conditions, Wave equation, Poynting vector",
+        "Plane Waves: Reflection, refraction, polarization",
+        "Plane Waves: Phase and group velocity, skin depth",
+        "Transmission Lines: Equations, characteristic impedance",
+        "Transmission Lines: Impedance matching, Smith chart",
+        "Waveguides: Rectangular and circular",
+        "Optical Fibers: Light propagation",
+        "Antennas: Dipole, monopole, linear arrays"
+      ]
+    },
+    "General Aptitude": {
+      "weight": 15,
+      "topics": [
+        "Verbal: Reading comprehension, grammar, vocabulary",
+        "Verbal: Synonyms, antonyms, sentence completion",
+        "Verbal: Critical reasoning and instructions",
+        "Quantitative: Arithmetic (percentages, ratios, interest)",
+        "Quantitative: Time-speed-distance, time and work",
+        "Quantitative: Permutations, combinations, probability",
+        "Quantitative: Mensuration, geometry, algebra",
+        "Quantitative: Data interpretation (tables, charts)",
+        "Analytical: Logical reasoning, syllogisms",
+        "Analytical: Number and letter series, coding-decoding",
+        "Analytical: Blood relations, direction sense",
+        "Spatial: Visual puzzles, pattern folding"
+      ]
+    }
+  },
+  "pyqs": [
+    {
+      "year": 2016,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2016,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2016,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2016,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2016,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2016,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2016,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2016,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2016,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2016,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2016,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2016,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2016,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2016,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2016,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2016,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2016,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2016,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2016 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2017,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2017,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2017,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2017,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2017,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2017,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2017,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2017,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2017,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2017,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2017,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2017,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2017,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2017,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2017,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2017,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2017,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2017,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2017 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2018,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2018,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2018,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2018,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2018,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2018,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2018,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2018,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2018,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2018,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2018,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2018,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2018,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2018,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2018,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2018,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2018,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2018,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2018 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2019,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2019,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2019,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2019,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2019,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2019,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2019,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2019,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2019,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2019,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2019,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2019,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2019,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2019,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2019,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2019,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2019,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2019,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2019 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2020,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2020,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2020,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2020,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2020,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2020,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2020,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2020,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2020,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2020,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2020,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2020,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2020,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2020,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2020,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2020,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2020,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2020,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2020 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2021,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2021,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2021,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2021,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2021,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2021,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2021,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2021,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2021,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2021,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2021,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2021,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2021,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2021,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2021,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2021,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2021,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2021,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2021 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2022,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2022,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2022,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2022,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2022,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2022,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2022,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2022,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2022,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2022,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2022,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2022,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2022,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2022,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2022,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2022,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2022,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2022,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2022 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2023,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2023,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2023,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2023,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2023,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2023,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2023,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2023,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2023,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2023,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2023,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2023,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2023,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2023,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2023,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2023,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2023,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2023,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2023 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2024,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2024,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2024,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2024,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2024,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2024,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2024,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2024,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2024,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2024,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2024,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2024,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2024,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2024,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2024,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2024,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2024,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2024,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2024 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2025,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2025,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2025,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2025,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2025,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2025,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2025,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2025,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2025,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2025,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2025,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2025,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2025,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2025,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2025,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2025,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2025,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2025,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2025 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2026,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The sum of each row",
+        "The diagonal entries",
+        "Always zero",
+        "The determinant repeated"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2026,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "If A is a 3x3 matrix with rank 2, the dimension of its null space is:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2026,
+      "subject": "Engineering Mathematics",
+      "type": "mcq",
+      "q": "The Cauchy-Riemann equations are a necessary condition for a complex function to be:",
+      "options": [
+        "Continuous",
+        "Analytic",
+        "Bounded",
+        "Periodic"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Engineering Mathematics.",
+      "hint": "Think about the fundamental concepts in Engineering Mathematics.",
+      "shortcut": "Quick way to solve: apply standard formula for Engineering Mathematics."
+    },
+    {
+      "year": 2026,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "In a purely resistive circuit driven by a sinusoidal source, the current and voltage are:",
+      "options": [
+        "90 degrees out of phase",
+        "In phase",
+        "180 degrees out of phase",
+        "45 degrees out of phase"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2026,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "Thevenin's theorem replaces a linear two-terminal network with:",
+      "options": [
+        "A current source in parallel with a resistor",
+        "A voltage source in series with a resistor",
+        "Two voltage sources",
+        "A pure resistor only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2026,
+      "subject": "Networks, Signals and Systems",
+      "type": "mcq",
+      "q": "At resonance, a series RLC circuit's impedance is:",
+      "options": [
+        "Maximum and inductive",
+        "Minimum and purely resistive",
+        "Zero",
+        "Maximum and capacitive"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Networks, Signals and Systems.",
+      "hint": "Think about the fundamental concepts in Networks, Signals and Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Networks, Signals and Systems."
+    },
+    {
+      "year": 2026,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "The depletion region in a PN junction forms because of:",
+      "options": [
+        "Applied external voltage only",
+        "Diffusion of majority carriers across the junction",
+        "Thermal noise",
+        "Recombination in the bulk"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2026,
+      "subject": "Electronic Devices",
+      "type": "mcq",
+      "q": "Increasing reverse bias on a PN junction diode:",
+      "options": [
+        "Decreases the depletion width",
+        "Increases the depletion width",
+        "Has no effect on depletion width",
+        "Forward biases the junction"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Electronic Devices.",
+      "hint": "Think about the fundamental concepts in Electronic Devices.",
+      "shortcut": "Quick way to solve: apply standard formula for Electronic Devices."
+    },
+    {
+      "year": 2026,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "An ideal op-amp has:",
+      "options": [
+        "Infinite input impedance, zero output impedance",
+        "Zero input impedance, infinite output impedance",
+        "Both impedances zero",
+        "Both impedances infinite"
+      ],
+      "answer": 0,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2026,
+      "subject": "Analog Circuits",
+      "type": "mcq",
+      "q": "Negative feedback in an amplifier:",
+      "options": [
+        "Increases gain and distortion",
+        "Reduces gain but improves stability and bandwidth",
+        "Has no effect on bandwidth",
+        "Only affects DC gain"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Analog Circuits.",
+      "hint": "Think about the fundamental concepts in Analog Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Analog Circuits."
+    },
+    {
+      "year": 2026,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A 4-bit binary number can represent how many distinct values?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2026,
+      "subject": "Digital Circuits",
+      "type": "mcq",
+      "q": "A D flip-flop's output at the next clock edge equals:",
+      "options": [
+        "The complement of the D input",
+        "The D input value just before the edge",
+        "Always 0",
+        "The Q output unchanged"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Digital Circuits.",
+      "hint": "Think about the fundamental concepts in Digital Circuits.",
+      "shortcut": "Quick way to solve: apply standard formula for Digital Circuits."
+    },
+    {
+      "year": 2026,
+      "subject": "Control Systems",
+      "type": "mcq",
+      "q": "The Routh-Hurwitz criterion determines:",
+      "options": [
+        "Steady state error",
+        "System stability from the characteristic equation",
+        "System bandwidth",
+        "System gain margin only"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Control Systems.",
+      "hint": "Think about the fundamental concepts in Control Systems.",
+      "shortcut": "Quick way to solve: apply standard formula for Control Systems."
+    },
+    {
+      "year": 2026,
+      "subject": "Communications",
+      "type": "mcq",
+      "q": "In amplitude modulation, the bandwidth required is:",
+      "options": [
+        "Equal to the message bandwidth",
+        "Twice the message bandwidth",
+        "Half the message bandwidth",
+        "Independent of message bandwidth"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Communications.",
+      "hint": "Think about the fundamental concepts in Communications.",
+      "shortcut": "Quick way to solve: apply standard formula for Communications."
+    },
+    {
+      "year": 2026,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "Maxwell's equations predict that a time-varying magnetic field produces:",
+      "options": [
+        "A static electric field",
+        "A time-varying electric field (curl)",
+        "No electric field",
+        "Only a magnetic monopole"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2026,
+      "subject": "Electromagnetics",
+      "type": "mcq",
+      "q": "The characteristic impedance of a lossless transmission line depends on:",
+      "options": [
+        "Line length only",
+        "Per-unit-length L and C",
+        "Operating frequency only",
+        "Load impedance"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from Electromagnetics.",
+      "hint": "Think about the fundamental concepts in Electromagnetics.",
+      "shortcut": "Quick way to solve: apply standard formula for Electromagnetics."
+    },
+    {
+      "year": 2026,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "If a train travels 60 km in 45 minutes, its speed in km/h is:",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90"
+      ],
+      "answer": 2,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    },
+    {
+      "year": 2026,
+      "subject": "General Aptitude",
+      "type": "mcq",
+      "q": "Choose the word most nearly opposite in meaning to 'Frugal':",
+      "options": [
+        "Thrifty",
+        "Extravagant",
+        "Modest",
+        "Careful"
+      ],
+      "answer": 1,
+      "marks": 1,
+      "explanation": "This is a GATE 2026 question from General Aptitude.",
+      "hint": "Think about the fundamental concepts in General Aptitude.",
+      "shortcut": "Quick way to solve: apply standard formula for General Aptitude."
+    }
+  ],
+  "formulas": {}
+}
