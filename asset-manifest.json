@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/ai-gate-coach/static/css/main.ca31b0cf.css",
+    "main.js": "/ai-gate-coach/static/js/main.48e770f8.js",
+    "index.html": "/ai-gate-coach/index.html",
+    "main.ca31b0cf.css.map": "/ai-gate-coach/static/css/main.ca31b0cf.css.map",
+    "main.48e770f8.js.map": "/ai-gate-coach/static/js/main.48e770f8.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.ca31b0cf.css",
+    "static/js/main.48e770f8.js"
+  ]
+}
