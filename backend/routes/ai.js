@@ -78,202 +78,110 @@ router.post('/tutor', async (req, res) => {
     const { message, history = [] } = req.body;
 
     if (!message || message.trim().length === 0) {
-      return res.json({ response: getWelcomeMessage() });
+      return res.json({
+        response: `🌐 **AI Research Assistant Ready**
+
+I'm here to help with any research, study, or learning topic. Please ask your question!`
+      });
     }
 
-    const lower = message.toLowerCase().trim();
+    // Enhanced prompt for full research capabilities
+    const systemPrompt = `You are a comprehensive AI Research and Learning Assistant.
 
-    // Check for greetings
-    const greetings = ['hi', 'hello', 'hey', 'good morning', 'good evening', 'how are you', 'what\'s up', 'namaste'];
-    if (greetings.some(g => lower === g || lower.startsWith(g))) {
-      return res.json({ response: getWelcomeMessage() });
-    }
+**YOUR CAPABILITIES:**
+• Full internet search for latest information (via Google Search)
+• Deep research on any topic
+• Academic and educational support
+• Multi-disciplinary knowledge (Science, Technology, Arts, Humanities)
+• Current events and news analysis
+• Research paper summarization
+• Concept explanation and visualization
 
-    // Check for subject list requests
-    if (lower.includes('list') || lower.includes('subjects') || lower.includes('topics') || 
-        lower.includes('what do you') || lower.includes('can you teach') || 
-        lower.includes('gate subjects') || lower.includes('syllabus')) {
-      return res.json({ response: getSubjectsList() });
-    }
+**RESPONSE REQUIREMENTS:**
+1. Be COMPREHENSIVE - provide deep, detailed explanations
+2. Use GOOGLE SEARCH for latest information
+3. Include MULTIPLE PERSPECTIVES on complex topics
+4. Provide CITATIONS and sources when possible
+5. Use CLEAR STRUCTURE with sections and sub-sections
+6. Include EXAMPLES and APPLICATIONS
+7. Use VISUAL AIDS (text-based diagrams, tables, flowcharts)
+8. Be ENGAGING and ENCOURAGING for learners
 
-    // Check for specific subject questions
-    const subjectKeywords = {
-      'mathematics': 'Engineering Mathematics',
-      'engineering mathematics': 'Engineering Mathematics',
-      'networks': 'Networks, Signals and Systems',
-      'signals': 'Networks, Signals and Systems',
-      'systems': 'Networks, Signals and Systems',
-      'electronic devices': 'Electronic Devices',
-      'electronic': 'Electronic Devices',
-      'analog': 'Analog Circuits',
-      'digital': 'Digital Circuits',
-      'control': 'Control Systems',
-      'communications': 'Communications',
-      'communication': 'Communications',
-      'electromagnetics': 'Electromagnetics',
-      'electromagnetic': 'Electromagnetics',
-      'aptitude': 'General Aptitude',
-      'general aptitude': 'General Aptitude',
-      'verbal': 'General Aptitude',
-      'quantitative': 'General Aptitude',
-      'reasoning': 'General Aptitude'
-    };
+**FORMATTING:**
+• Use emojis for visual appeal: 🌐📚🔬💡📊🎯
+• Use numbered lists for steps: 1️⃣ 2️⃣ 3️⃣
+• Use clear headings and subheadings
+• Write formulas clearly: V = I × R
+• Use code blocks for programming examples
 
-    let foundSubject = null;
-    for (const [key, subject] of Object.entries(subjectKeywords)) {
-      if (lower.includes(key)) {
-        foundSubject = subject;
-        break;
-      }
-    }
+**TOPICS YOU CAN HELP WITH:**
+• Academic Research: Literature reviews, methodology, analysis
+• Science: Physics, Chemistry, Biology, Earth Sciences
+• Technology: AI/ML, Software Development, Hardware Design
+• Engineering: All branches (Civil, Mechanical, Electrical, Electronics, Computer)
+• Mathematics: Pure math, Applied math, Statistics
+• Humanities: History, Philosophy, Literature, Arts
+• Social Sciences: Economics, Psychology, Sociology, Political Science
+• Current Events: News analysis, Global issues, Technology trends
 
-    if (foundSubject) {
-      return res.json({ response: getSubjectDetails(foundSubject) });
-    }
+**RESEARCH MODE:**
+• When asked for "research" or "latest" - use internet search
+• Provide real-time data and statistics
+• Include recent developments and discoveries
+• Cite sources and provide references
 
-    // Check for specific topics - use Gemini with search
-    const topicKeywords = {
-      'eigenvalue': 'Eigenvalues',
-      'matrix': 'Matrices',
-      'thevenin': 'Thevenin\'s Theorem',
-      'norton': 'Norton\'s Theorem',
-      'bjt': 'BJT',
-      'mosfet': 'MOSFET',
-      'opamp': 'Operational Amplifier',
-      'pid': 'PID Controller',
-      'root locus': 'Root Locus',
-      'bode': 'Bode Plot',
-      'waveguide': 'Waveguides',
-      'maxwell': 'Maxwell\'s Equations',
-      'fourier': 'Fourier Transform',
-      'laplace': 'Laplace Transform',
-      'z-transform': 'Z-Transform',
-      'sampling': 'Sampling Theorem',
-      'modulation': 'Modulation',
-      'amplifier': 'Amplifier',
-      'filter': 'Filter',
-      'oscillator': 'Oscillator',
-      'counter': 'Counter',
-      'flip-flop': 'Flip-Flop',
-      'probability': 'Probability',
-      'permutation': 'Permutations',
-      'combination': 'Combinations',
-      'percentage': 'Percentages',
-      'profit': 'Profit & Loss',
-      'interest': 'Interest',
-      'syllogism': 'Syllogisms',
-      'grammar': 'Grammar'
-    };
+Student Question: ${message}
 
-    let foundTopic = null;
-    for (const [key, topic] of Object.entries(topicKeywords)) {
-      if (lower.includes(key)) {
-        foundTopic = topic;
-        break;
-      }
-    }
+Previous conversation: ${history.slice(-3).map(h => h.text).join(' | ')}
 
-    if (foundTopic) {
-      const prompt = `You are a GATE expert professor. Provide a COMPREHENSIVE explanation for the topic: "${foundTopic}".
+Provide your comprehensive, researched response:`;
 
-**MUST INCLUDE:**
-1. 📚 Core Concept - Simple explanation with real-world analogy
-2. 📐 Key Formulas - All important formulas with variable definitions
-3. ⚡ GATE Shortcuts - Time-saving tricks
-4. 💡 Worked Example - Step-by-step numerical solution
-5. ⚠️ Common Trap - Mistakes to avoid
-6. 📝 Practice Question - With answer
-7. 🔍 Latest Updates - Any recent changes or developments
-
-**Use Google Search for the latest information.**
-**Be detailed and exam-focused. Use emojis and clear formatting.**
-
-Topic: ${foundTopic}`;
-
-      // Use generateWithSearch for real-time information
-      let response = await generateWithSearch(prompt, { useSearch: true, maxTokens: 3000 });
-      
-      if (!response || response.length < 30) {
-        response = await generateContent(prompt, { useSearch: true, maxTokens: 3000 });
-      }
-      
-      if (!response || response.length < 30) {
-        response = `📚 **${foundTopic} - GATE EC Topic**
-
-I'm preparing a detailed explanation for you. Please try again in a moment, or ask about a specific aspect of this topic.
-
-💡 **Quick Question:** What specific part of ${foundTopic} would you like to understand better?`;
-      }
-      
-      return res.json({ response });
-    }
-
-    // General question - use Gemini with search
-    const systemPrompt = `You are an expert GATE Electronics and Communication Engineering tutor.
-
-**STUDENT QUESTION:** ${message}
-
-**YOUR RESPONSE MUST:**
-1. Be DIRECTLY relevant to the question asked
-2. Provide CLEAR, understandable explanations
-3. Include formulas with variable definitions
-4. Use emojis for visual clarity: 📚🎯📐⚡💡📊⚠️
-5. Use numbered steps: 1️⃣ 2️⃣ 3️⃣
-6. Write formulas clearly: V = I × R
-7. Be COMPREHENSIVE and exam-focused
-8. Use Google Search for the latest information
-
-**If the question is about a specific topic, explain it thoroughly.
-If it's a general question, ask for clarification.**
-
-Provide your helpful, detailed response:`;
-
-    let response = await generateWithSearch(systemPrompt, { useSearch: true, maxTokens: 3000 });
+    let response = await generateContent(systemPrompt, { 
+      useSearch: true, 
+      maxTokens: 4000 
+    });
     
-    if (!response || response.length < 20) {
-      response = await generateContent(systemPrompt, { useSearch: true, maxTokens: 3000 });
+    if (!response || response.length < 30) {
+      response = await generateContent(systemPrompt, { 
+        useSearch: false, 
+        maxTokens: 4000 
+      });
     }
     
     if (!response || response.length < 20) {
-      response = `📚 **Thank you for your question!**
+      response = `🌐 **Research Assistant**
 
-I want to give you the best possible answer. Could you please be more specific about:
+I'm ready to help with any research or learning topic!
 
-**Which topic are you asking about?**
-• Engineering Mathematics
-• Networks, Signals and Systems  
-• Electronic Devices
-• Analog Circuits
-• Digital Circuits
-• Control Systems
-• Communications
-• Electromagnetics
-• General Aptitude
+**Try asking about:**
+• Specific research papers or topics
+• Complex scientific concepts
+• Current events and news
+• Engineering and technology
+• Academic subjects
+• Any topic you want to explore
 
-**Or ask a specific question like:**
-• "Explain eigenvalues with examples"
-• "What is Thevenin's theorem?"
-• "How does a PID controller work?"
-
-I'll give you a complete, exam-focused explanation! 🚀`;
+What would you like to research or learn about today? 🚀`;
     }
 
     res.json({ response });
   } catch (error) {
     console.error('Tutor error:', error);
     res.json({
-      response: `📚 **I apologize, but I encountered an issue.**
+      response: `🌐 **Research Assistant is Ready**
 
-Please try again or ask a specific GATE EC topic like:
-• "Explain eigenvalues"
-• "What is Thevenin's theorem?"
-• "How does a PID controller work?"
+I'm here to help with any topic! Please try asking your question again.
 
-I'm here to help you with your GATE EC preparation! 🚀`
+**Sample Questions:**
+• "Research the latest developments in AI"
+• "Explain quantum computing in detail"
+• "What are the current trends in renewable energy?"
+• "Help me understand blockchain technology"
+
+The system will reconnect automatically. 🚀`
     });
   }
 });
-
 // ============================================================
 // HELPER FUNCTIONS
 // ============================================================

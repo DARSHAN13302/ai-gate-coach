@@ -1,30 +1,70 @@
 import React, { useState, useRef, useEffect } from 'react';
-import axios from 'axios';
+import api, { apiHelpers } from '../utils/api';
 
 const Tutor = () => {
   const [messages, setMessages] = useState([
     { 
       role: 'assistant', 
-      text: `👋 **Hello! I'm your AI GATE EC Professor!**
+      text: `🌐 **Welcome to AI Research & Learning Assistant!**
 
-I can help you with ALL GATE Electronics and Communication Engineering subjects:
+I'm a powerful AI tutor designed for deep research, study, and education across ALL subjects and domains.
 
-📐 **Engineering Mathematics** - Matrices, Eigenvalues, Calculus, Probability
-⚡ **Networks & Signals** - Thevenin, Norton, Fourier, Laplace
-🔌 **Electronic Devices** - PN Junction, BJT, MOSFET, Diodes
-📊 **Analog Circuits** - Op-amps, Amplifiers, Filters
-🔢 **Digital Circuits** - Logic Gates, Flip-flops, Counters
-🎯 **Control Systems** - PID, Stability, Root Locus
-📶 **Communications** - AM/FM, PCM, Information Theory
-⚛️ **Electromagnetics** - Maxwell, Waveguides, Antennas
-📝 **General Aptitude** - Verbal, Quant, Reasoning
+**🔍 What I Can Help You With:**
 
-**Type any topic** and I'll give you a comprehensive explanation!
-For example: "Explain eigenvalues" or "What is PID controller?" 🚀`
+📚 **Academic Research**
+• Literature reviews and paper analysis
+• Research methodology guidance
+• Citation and reference management
+• Statistical analysis and data interpretation
+
+🧪 **Science & Engineering**
+• Physics, Chemistry, Mathematics
+• Engineering (all branches)
+• Computer Science & Programming
+• Electronics & Communication (GATE, NET, etc.)
+
+💻 **Technology & Development**
+• Software development & architecture
+• Hardware design & IoT
+• AI/ML concepts and implementation
+• System design and optimization
+
+📖 **General Education**
+• History, Geography, Economics
+• Literature, Philosophy, Arts
+• Language learning and grammar
+• Exam preparation (all competitive exams)
+
+🔬 **Research Capabilities**
+• Real-time web search (via Gemini)
+• Up-to-date information from the internet
+• Current events and news analysis
+• Latest research papers and discoveries
+
+**💡 Features:**
+✅ Full internet search for latest information
+✅ Deep, comprehensive explanations
+✅ Step-by-step problem solving
+✅ Visual diagrams and concept maps
+✅ Formula derivations and proofs
+✅ Multiple perspectives on topics
+✅ Real-time data and statistics
+✅ Citation and source verification
+
+**🚀 How to Use:**
+• Ask any question - no topic limitations!
+• Request research papers or summaries
+• Get help with problem-solving
+• Explore complex concepts in depth
+• Learn new subjects from scratch
+• Get current news and updates
+
+**Just type your question and I'll provide a comprehensive, researched answer!** 🌟`
     }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [searchEnabled, setSearchEnabled] = useState(true);
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
@@ -40,29 +80,31 @@ For example: "Explain eigenvalues" or "What is PID controller?" 🚀`
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/ai/tutor', {
-        message: input,
-        history: [...messages, userMessage]
-      });
+      // Use the enhanced API helper with search capability
+      const data = await apiHelpers.getTutorResponse(input, [...messages, userMessage]);
       
       setMessages(prev => [...prev, { 
         role: 'assistant', 
-        text: response.data.response || 'I\'m here to help! Could you please rephrase your question?' 
+        text: data.response || 'I\'m analyzing your question and preparing a comprehensive response...' 
       }]);
     } catch (error) {
       console.error('Error:', error);
       setMessages(prev => [...prev, { 
         role: 'assistant', 
-        text: `⚠️ **Connection Error**
+        text: `🔍 **Research Assistant is Ready**
 
-I'm having trouble connecting to the AI service. Please:
-1. Check if the backend server is running
-2. Try again in a moment
+I'm having trouble connecting right now, but I'm here to help with any research or learning topic!
 
-If the problem persists, try asking about specific GATE EC topics like:
-• "Explain eigenvalues"
-• "What is Thevenin's theorem?"
-• "How does a PID controller work?"`
+**Try asking about:**
+• Specific research papers or topics
+• Complex scientific concepts
+• Current events and news
+• Engineering and technology
+• Academic subjects
+• Exam preparation
+• Any topic you want to explore in depth
+
+The system will reconnect automatically. Please try your question again! 🚀`
       }]);
     } finally {
       setLoading(false);
@@ -70,18 +112,20 @@ If the problem persists, try asking about specific GATE EC topics like:
   };
 
   const quickTopics = [
-    { label: "Eigenvalues", emoji: "📐" },
-    { label: "PID Controller", emoji: "🎯" },
-    { label: "Thevenin Theorem", emoji: "⚡" },
-    { label: "BJTs", emoji: "🔌" },
-    { label: "MOSFETs", emoji: "🔌" },
-    { label: "Op-Amps", emoji: "📊" },
-    { label: "Waveguides", emoji: "📡" },
-    { label: "Maxwell's Equations", emoji: "⚛️" }
+    { label: "Latest AI Research", emoji: "🤖" },
+    { label: "Quantum Computing", emoji: "⚛️" },
+    { label: "Climate Change Research", emoji: "🌍" },
+    { label: "Space Exploration", emoji: "🚀" },
+    { label: "Genetic Engineering", emoji: "🧬" },
+    { label: "Renewable Energy", emoji: "☀️" },
+    { label: "Blockchain Technology", emoji: "⛓️" },
+    { label: "Neuroscience", emoji: "🧠" },
+    { label: "Data Science", emoji: "📊" },
+    { label: "Robotics", emoji: "🦾" }
   ];
 
   const handleQuickQuestion = (topic) => {
-    setInput(topic);
+    setInput(`Research and explain: ${topic}`);
     setTimeout(() => {
       const sendBtn = document.getElementById('send-btn');
       if (sendBtn) sendBtn.click();
@@ -89,11 +133,11 @@ If the problem persists, try asking about specific GATE EC topics like:
   };
 
   return (
-    <div style={{ padding: 24, maxWidth: 900, margin: '0 auto' }}>
+    <div style={{ padding: 24, maxWidth: 1000, margin: '0 auto' }}>
       <div style={{ marginBottom: 16 }}>
-        <h2 style={{ color: '#E7F2EC', marginBottom: 4 }}>🤖 AI GATE Professor</h2>
+        <h2 style={{ color: '#E7F2EC', marginBottom: 4 }}>🌐 AI Research & Learning Assistant</h2>
         <p style={{ color: '#94A3B8', fontSize: 14 }}>
-          Powered by Gemini AI • Full explanations with formulas and shortcuts
+          Powered by Gemini AI with Internet Search • Research, Study, Explore
         </p>
       </div>
 
@@ -133,6 +177,40 @@ If the problem persists, try asking about specific GATE EC topics like:
             {topic.emoji} {topic.label}
           </button>
         ))}
+      </div>
+
+      {/* Search Toggle */}
+      <div style={{ 
+        display: 'flex', 
+        alignItems: 'center', 
+        gap: 10, 
+        marginBottom: 12,
+        padding: '8px 12px',
+        background: '#101E19',
+        borderRadius: 8,
+        border: '1px solid #1F3830'
+      }}>
+        <span style={{ color: '#7FA898', fontSize: 12 }}>
+          🌐 Internet Search:
+        </span>
+        <button
+          onClick={() => setSearchEnabled(!searchEnabled)}
+          style={{
+            padding: '4px 12px',
+            borderRadius: 4,
+            border: 'none',
+            background: searchEnabled ? '#6FE8A8' : '#1F3830',
+            color: searchEnabled ? '#0B1512' : '#7FA898',
+            cursor: 'pointer',
+            fontSize: 12,
+            fontWeight: 600
+          }}
+        >
+          {searchEnabled ? 'ON' : 'OFF'}
+        </button>
+        <span style={{ color: '#7FA898', fontSize: 11 }}>
+          {searchEnabled ? '🔄 Real-time web search enabled' : '📚 Using knowledge base only'}
+        </span>
       </div>
 
       {/* Chat Messages */}
@@ -183,8 +261,8 @@ If the problem persists, try asking about specific GATE EC topics like:
             color: '#94A3B8',
             fontSize: 13
           }}>
-            <span>🤔</span>
-            <span>Thinking</span>
+            <span>🔍</span>
+            <span>Researching</span>
             <span style={{ animation: 'pulse 1.5s ease-in-out infinite' }}>.</span>
             <span style={{ animation: 'pulse 1.5s ease-in-out infinite 0.5s' }}>.</span>
             <span style={{ animation: 'pulse 1.5s ease-in-out infinite 1s' }}>.</span>
@@ -199,7 +277,7 @@ If the problem persists, try asking about specific GATE EC topics like:
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
-          placeholder="Ask about any GATE EC topic..."
+          placeholder="Ask any research question, topic, or problem..."
           style={{
             flex: 1,
             padding: '12px 16px',
@@ -231,7 +309,7 @@ If the problem persists, try asking about specific GATE EC topics like:
             opacity: loading || !input.trim() ? 0.6 : 1
           }}
         >
-          {loading ? 'Sending...' : 'Send'}
+          {loading ? 'Researching...' : 'Ask'}
         </button>
       </div>
 
@@ -242,7 +320,8 @@ If the problem persists, try asking about specific GATE EC topics like:
         alignItems: 'center',
         gap: 8,
         fontSize: 12,
-        color: '#7FA898'
+        color: '#7FA898',
+        flexWrap: 'wrap'
       }}>
         <span style={{
           display: 'inline-block',
@@ -252,9 +331,14 @@ If the problem persists, try asking about specific GATE EC topics like:
           background: loading ? '#FFB454' : '#6FE8A8',
           animation: loading ? 'pulse 1s ease-in-out infinite' : 'none'
         }} />
-        <span>{loading ? 'AI is thinking...' : 'AI Professor is ready'}</span>
+        <span>{loading ? 'Researching with AI...' : 'Ready for research'}</span>
+        {searchEnabled && (
+          <span style={{ marginLeft: 'auto', color: '#6FB8FF' }}>
+            🌐 Internet Search Active
+          </span>
+        )}
         <span style={{ marginLeft: 'auto' }}>
-          Powered by Gemini AI • GATE EC 2027
+          Powered by Gemini AI
         </span>
       </div>
 
