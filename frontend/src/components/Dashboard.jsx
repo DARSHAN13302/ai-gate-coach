@@ -1,44 +1,18 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import api from '../utils/api';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { getProgressSummary } from '../utils/progressStore.mjs';
+import { SYLLABUS_TOTAL_TOPICS } from '../data/syllabusData';
 
-const initialStats = {
-  totalTopics: 0,
-  completedTopics: 0,
-  streak: 0,
-  weeklyTopicsDone: 0,
-  weeklyTarget: 5,
-  weakTopics: [],
-  mockScores: [],
-};
+
 
 const Dashboard = () => {
-  const [stats, setStats] = useState(initialStats);
-  const [loading, setLoading] = useState(true);
-  const [slow, setSlow] = useState(false);
-  const [loadError, setLoadError] = useState('');
-
-  const fetchStats = useCallback(async () => {
-    setLoading(true);
-    setSlow(false);
-    setLoadError('');
-
-    const slowTimer = window.setTimeout(() => setSlow(true), 5000);
-    try {
-      const response = await api.get('/progress/summary');
-      setStats({ ...initialStats, ...response.data });
-    } catch (error) {
-      console.error('Error fetching dashboard stats:', error);
-      setLoadError('Saved progress could not be loaded. Your dashboard is still available; retry to sync your latest progress.');
-    } finally {
-      window.clearTimeout(slowTimer);
-      setLoading(false);
-      setSlow(false);
-    }
-  }, []);
+  const [stats, setStats] = useState(() => getProgressSummary(SYLLABUS_TOTAL_TOPICS));
 
   useEffect(() => {
-    void fetchStats();
-  }, [fetchStats]);
+    const refreshFromOtherTab = () => setStats(getProgressSummary(SYLLABUS_TOTAL_TOPICS));
+    window.addEventListener('storage', refreshFromOtherTab);
+    return () => window.removeEventListener('storage', refreshFromOtherTab);
+  }, []);
 
   const progress = stats.totalTopics > 0
     ? Math.round((stats.completedTopics / stats.totalTopics) * 100)
@@ -48,22 +22,9 @@ const Dashboard = () => {
     <div style={{ padding: 24, maxWidth: 1200, margin: '0 auto' }}>
       <h2 style={{ color: '#E7F2EC', marginBottom: 12 }}>📊 Dashboard</h2>
 
-      {loading && (
-        <div role="status" aria-live="polite" style={{ marginBottom: 18, padding: '10px 14px', borderRadius: 8, border: '1px solid #2C4A3C', background: '#101E19', color: '#A9C7B9', fontSize: 13 }}>
-          {slow
-            ? 'The study service is taking longer than usual to wake up. Your dashboard is ready; saved progress will appear when the sync finishes.'
-            : 'Syncing your saved study progress…'}
-        </div>
-      )}
-
-      {loadError && (
-        <div role="alert" style={{ marginBottom: 18, padding: '12px 14px', borderRadius: 8, border: '1px solid #765338', background: '#241D18', color: '#F4C18B', fontSize: 13, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <span>{loadError}</span>
-          <button type="button" onClick={() => void fetchStats()} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #A66C3C', background: 'transparent', color: '#FFD3A5', cursor: 'pointer' }}>
-            Retry sync
-          </button>
-        </div>
-      )}
+      <div role="note" style={{ marginBottom: 18, padding: '10px 14px', borderRadius: 8, border: '1px solid #2C4A3C', background: '#101E19', color: '#A9C7B9', fontSize: 13 }}>
+        Progress is saved in this browser only and is not synced to an account or across devices.
+      </div>
 
       <div style={{
         display: 'grid',
@@ -95,6 +56,16 @@ const Dashboard = () => {
           <div style={{ color: '#94A3B8', fontSize: 12 }}>tests taken</div>
         </div>
       </div>
+
+      {stats.completedTopics === 0 && (
+        <div style={{ marginBottom: 18, padding: 18, borderRadius: 10, border: '1px solid #2C4A3C', background: '#101E19', color: '#C9DDD3' }}>
+          <strong style={{ display: 'block', marginBottom: 6 }}>Start building your study progress</strong>
+          <span style={{ color: '#94A3B8', fontSize: 13 }}>Mark topics as complete in the syllabus to see your progress, streak and weekly activity here.</span>
+          <div style={{ marginTop: 12 }}>
+            <Link to="/syllabus" style={{ color: '#6FE8A8', textDecoration: 'none', fontWeight: 600 }}>Open syllabus →</Link>
+          </div>
+        </div>
+      )}
 
       {stats.weakTopics && stats.weakTopics.length > 0 && (
         <div style={{ background: '#101E19', padding: 20, borderRadius: 10, border: '1px solid #1F3830' }}>

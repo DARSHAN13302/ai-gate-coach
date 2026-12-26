@@ -62,7 +62,7 @@ An AI-powered preparation platform for GATE Electronics and Communication Engine
 
 \- Google Gemini AI API
 
-\- In-memory storage (no database required)
+\- Browser-local progress storage (no shared guest record or user-progress database)
 
 
 
@@ -78,13 +78,20 @@ An AI-powered preparation platform for GATE Electronics and Communication Engine
 
 
 
-\## 🚀 Quick Start
+\## 🔐 Privacy & progress storage
+
+- Syllabus checkmarks and dashboard progress are saved in this browser profile using versioned local storage.
+- Progress is not synced to an account or across devices. Clearing this site's browser data can remove it.
+- The backend does not expose a shared guest-progress record. Legacy `/api/progress` requests return `410 Gone`.
+- AI Tutor and study-note prompts are sent to the backend's Gemini integration. Do not enter passwords, API keys, or confidential personal information into prompts.
+
+## 🚀 Quick Start
 
 
 
 \### Prerequisites
 
-\- Node.js (v16 or higher)
+\- Node.js 22.12 or higher
 
 \- NPM or Yarn
 

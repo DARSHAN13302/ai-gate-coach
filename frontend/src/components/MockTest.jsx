@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { recordMockTest } from '../utils/progressStore.mjs';
 
 // Complete GATE EC Mock Test Data - ALL Subjects, ALL Years
 const MOCK_QUESTIONS = {
@@ -124,6 +125,8 @@ const MockTest = () => {
   const [showHint, setShowHint] = useState({});
   const [flagged, setFlagged] = useState({});
   const [subjectFilter, setSubjectFilter] = useState('All');
+  const [progressSaveWarning, setProgressSaveWarning] = useState(false);
+  const submissionStarted = useRef(false);
 
   useEffect(() => {
     let timer;
@@ -154,6 +157,8 @@ const MockTest = () => {
     setCurrent(0);
     setSubmitted(false);
     setScore(null);
+    setProgressSaveWarning(false);
+    submissionStarted.current = false;
     setTimeLeft(setup.minutes * 60);
     setShowHint({});
     setFlagged({});
@@ -186,6 +191,8 @@ const MockTest = () => {
   };
 
   const submitTest = () => {
+    if (submitted || submissionStarted.current) return;
+    submissionStarted.current = true;
     let correct = 0, wrong = 0, unattempted = 0;
     const subjectStats = {};
     
@@ -207,14 +214,23 @@ const MockTest = () => {
       }
     });
     
-    const totalMarks = questions.length * 2;
-    const marksScored = correct * 2 - wrong * (2/3);
+    const totalMarks = questions.reduce(
+      (sum, question) => sum + (Number.isFinite(question.marks) ? question.marks : 1),
+      0,
+    );
+    const marksScored = Math.max(0, questions.reduce((sum, question, index) => {
+      if (answers[index] === undefined) return sum;
+      const marks = Number.isFinite(question.marks) ? question.marks : 1;
+      return sum + (answers[index] === question.answer ? marks : -(marks / 3));
+    }, 0));
+    const saved = recordMockTest(marksScored, totalMarks, subjectStats);
+    setProgressSaveWarning(!saved.saved);
     setScore({ 
       correct, 
       wrong, 
       unattempted, 
       totalMarks, 
-      marksScored: Math.max(0, marksScored),
+      marksScored,
       subjectStats,
       totalQuestions: questions.length
     });
@@ -341,6 +357,11 @@ const MockTest = () => {
     return (
       <div style={{ padding: 24, maxWidth: 1200, margin: '0 auto' }}>
         <h2 style={{ color: '#E7F2EC', marginBottom: 16 }}>📊 Mock Test Results</h2>
+        <div role={progressSaveWarning ? 'alert' : 'note'} style={{ marginBottom: 16, padding: '10px 14px', borderRadius: 8, border: progressSaveWarning ? '1px solid #765338' : '1px solid #2C4A3C', background: progressSaveWarning ? '#241D18' : '#101E19', color: progressSaveWarning ? '#F4C18B' : '#A9C7B9', fontSize: 13 }}>
+          {progressSaveWarning
+            ? 'This result could not be saved by your browser. Keep this page open or export your result before leaving.'
+            : 'This mock-test result is saved in this browser only and is not synced to an account or across devices.'}
+        </div>
 
         <div style={{ 
           background: '#101E19', 

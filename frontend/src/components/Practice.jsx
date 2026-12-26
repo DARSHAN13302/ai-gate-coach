@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { recordWeakTopic } from '../utils/progressStore.mjs';
 
 const practiceQuestions = {
   "Engineering Mathematics": [
@@ -132,6 +132,7 @@ const Practice = () => {
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState(null);
   const [score, setScore] = useState({ correct: 0, total: 0 });
+  const [storageWarning, setStorageWarning] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [showShortcut, setShowShortcut] = useState(false);
   const [loadingAI, setLoadingAI] = useState(false);
@@ -151,6 +152,8 @@ const Practice = () => {
     if (selected !== null) return;
     setSelected(i);
     const wasCorrect = i === q.answer;
+    const saved = recordWeakTopic(topic, wasCorrect);
+    setStorageWarning(!saved.saved);
     setScore((s) => ({ correct: s.correct + (wasCorrect ? 1 : 0), total: s.total + 1 }));
   };
 
@@ -175,6 +178,11 @@ const Practice = () => {
   return (
     <div style={{ padding: 24, maxWidth: 800, margin: '0 auto' }}>
       <h2 style={{ color: '#E7F2EC', marginBottom: 16 }}>✏️ Practice</h2>
+      {storageWarning && (
+        <div role="alert" style={{ marginBottom: 16, padding: '10px 14px', borderRadius: 8, border: '1px solid #765338', background: '#241D18', color: '#F4C18B', fontSize: 13 }}>
+          Browser storage is unavailable. Your practice score is visible now but may not persist after you close this page.
+        </div>
+      )}
       
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
         {topics.map((t) => (
