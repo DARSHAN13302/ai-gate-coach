@@ -1,4 +1,5 @@
 name: Preview safe GATE Coach dependency fixes
+# Deliberately restricted to the isolated security preview branch.
 
 on:
   push:
