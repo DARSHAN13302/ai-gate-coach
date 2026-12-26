@@ -1,0 +1,103 @@
+name: Preview non-major backend dependency fixes
+
+on:
+  push:
+    branches:
+      - "security/backend-safe-audit-fix"
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-safe-audit-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gate-coach-backend-safe-audit-preview
+  cancel-in-progress: true
+
+jobs:
+  safe-fix-preview:
+    if: github.ref_name == 'security/backend-safe-audit-fix'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.24.0"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install current lockfile
+        run: npm ci
+
+      - name: Apply non-forced dependency fixes
+        shell: bash
+        run: |
+          set +e
+          npm audit fix
+          fix_exit=$?
+          set -e
+          echo "npm audit fix exit code: $fix_exit"
+          echo "No --force option was used."
+
+      - name: Verify clean reproducible install
+        run: npm ci
+
+      - name: Run backend proxy and health regression tests
+        run: npm test
+
+      - name: Report production audit after fixes
+        shell: bash
+        run: |
+          set +e
+          npm audit --omit=dev --json > "$RUNNER_TEMP/backend-audit-after.json"
+          audit_exit=$?
+          set -e
+          echo "Post-fix npm audit exit code: $audit_exit"
+          AUDIT_JSON="$RUNNER_TEMP/backend-audit-after.json" python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path(os.environ["AUDIT_JSON"]).read_text())
+          counts = report.get("metadata", {}).get("vulnerabilities", {})
+          print("Post-fix production audit counts:", json.dumps(counts, sort_keys=True))
+          for name, item in sorted(report.get("vulnerabilities", {}).items()):
+              fix = item.get("fixAvailable", False)
+              if fix is True:
+                  fix_text = "available"
+              elif isinstance(fix, dict):
+                  fix_text = f"{fix.get('name', name)}@{fix.get('version', 'unspecified')}"
+                  if fix.get("isSemVerMajor"):
+                      fix_text += " (major)"
+              else:
+                  fix_text = "no automatic fix"
+              print(
+                  f"{item.get('severity', 'unknown').upper()} {name} "
+                  f"direct={item.get('isDirect', False)} "
+                  f"range={item.get('range', '')} fix={fix_text}"
+              )
+          summary = ["## Post-fix backend production audit", "", "| Severity | Count |", "|---|---:|"]
+          for level in ("critical", "high", "moderate", "low", "info"):
+              summary.append(f"| {level.title()} | {counts.get(level, 0)} |")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write("\n".join(summary) + "\n")
+          PY
+
+      - name: Commit only the tested lockfile on this isolated branch
+        if: github.ref_name == 'security/backend-safe-audit-fix'
+        run: |
+          cd ..
+          if git diff --quiet -- backend/package-lock.json; then
+            echo "No lockfile changes were produced."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/package-lock.json
+          git commit -m "fix(deps): apply non-major backend audit remediations"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
