@@ -10,20 +10,16 @@ const app = express();
 // that hop so express-rate-limit can key requests by client IP safely.
 app.set('trust proxy', 1);
 
-const allowedOrigins = new Set([
+const productionOrigins = [
   'https://darshan13302.github.io',
   'https://ai-gate-coach.onrender.com',
   'https://gate-coach-2027-frontend-r1mm.onrender.com',
-]);
+];
+const developmentOrigins = ['http://localhost:3000', 'http://127.0.0.1:3000'];
 
 app.use(helmet());
 app.use(cors({
-  origin(origin, callback) {
-    if (!origin || process.env.NODE_ENV !== 'production' || allowedOrigins.has(origin)) {
-      return callback(null, true);
-    }
-    return callback(null, false);
-  },
+  origin: process.env.NODE_ENV === 'production' ? productionOrigins : developmentOrigins,
   credentials: false,
 }));
 
