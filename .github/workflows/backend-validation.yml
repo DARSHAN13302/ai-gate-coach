@@ -34,3 +34,59 @@ jobs:
         run: npm ci
       - name: Run backend proxy and health regression tests
         run: npm test
+
+      - name: Report production dependency advisories
+        shell: bash
+        run: |
+          set +e
+          npm audit --omit=dev --json > "$RUNNER_TEMP/backend-audit.json"
+          audit_exit=$?
+          set -e
+          echo "npm audit --omit=dev exit code: $audit_exit"
+          AUDIT_JSON="$RUNNER_TEMP/backend-audit.json" python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path(os.environ["AUDIT_JSON"]).read_text())
+          counts = report.get("metadata", {}).get("vulnerabilities", {})
+          lines = [
+              "## GATE Coach backend production dependency audit",
+              "",
+              "| Severity | Count |",
+              "|---|---:|",
+          ]
+          for severity in ("critical", "high", "moderate", "low", "info"):
+              lines.append(f"| {severity.title()} | {counts.get(severity, 0)} |")
+          lines += [
+              "",
+              "| Package | Severity | Direct | Affected range | Fix available |",
+              "|---|---|:---:|---|---|",
+          ]
+          for name, item in sorted(report.get("vulnerabilities", {}).items()):
+              fix = item.get("fixAvailable", False)
+              if fix is True:
+                  fix_text = "Yes"
+              elif fix is False:
+                  fix_text = "No automatic fix"
+              elif isinstance(fix, dict):
+                  fix_text = f"{fix.get('name', name)}@{fix.get('version', 'unspecified')}"
+                  if fix.get("isSemVerMajor"):
+                      fix_text += " (major)"
+              else:
+                  fix_text = "Not reported"
+              lines.append(
+                  f"| `{name}` | {item.get('severity', 'unknown')} | "
+                  f"{'Yes' if item.get('isDirect') else 'No'} | "
+                  f"`{item.get('range', '—')}` | {fix_text} |"
+              )
+          lines += [
+              "",
+              "> Diagnostic only. No package versions or lockfiles are changed by this step.",
+              "> Use targeted updates and rerun the backend tests before deployment.",
+          ]
+          summary = "\n".join(lines) + "\n"
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
+              output.write(summary)
+          PY
