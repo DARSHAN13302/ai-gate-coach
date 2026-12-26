@@ -62,6 +62,15 @@ jobs:
       - name: Regenerate the lockfile from the Vite manifest
         run: npm install --package-lock-only --ignore-scripts --no-audit
 
+      - name: Apply non-major security remediations
+        shell: bash
+        run: |
+          set +e
+          npm audit fix
+          audit_fix_exit=$?
+          set -e
+          echo "Non-force npm audit fix exit code: $audit_fix_exit"
+
       - name: Validate reproducible install
         run: npm ci
 
