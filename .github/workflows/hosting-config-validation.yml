@@ -3,12 +3,16 @@ name: Alternative hosting configuration validation
 on:
   push:
     paths:
+      - "frontend/**"
       - "render.yaml"
+      - "render.static.yaml"
       - "netlify.toml"
       - ".github/workflows/hosting-config-validation.yml"
   pull_request:
     paths:
+      - "frontend/**"
       - "render.yaml"
+      - "render.static.yaml"
       - "netlify.toml"
       - ".github/workflows/hosting-config-validation.yml"
 
@@ -16,22 +20,32 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  validate-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate Render Blueprint YAML
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Validate Render Blueprints
         run: |
-          ruby -e 'require "yaml"; data = YAML.load_file("render.yaml", aliases: true); abort "services missing" unless data["services"].is_a?(Array) && !data["services"].empty?; puts "Render Blueprint YAML parsed."'
+          ruby -e 'require "yaml"; ["render.yaml", "render.static.yaml"].each { |path| data = YAML.load_file(path, aliases: true); abort "#{path}: services missing" unless data["services"].is_a?(Array) && !data["services"].empty? }; site = YAML.load_file("render.static.yaml", aliases: true)["services"].find { |service| service["name"] == "gate-coach-2027-frontend" }; abort "static frontend misconfigured" unless site && site["runtime"] == "static" && site["rootDir"] == "frontend"; abort "API proxy missing" unless site["routes"].any? { |route| route["source"] == "/api/*" && route["destination"].start_with?("https://ai-gate-coach-backend.onrender.com/") }; puts "Render Blueprint YAML parsed and static frontend routes verified."'
       - name: Validate Netlify TOML
         run: |
           python3 - <<'PY'
           import tomllib
           with open("netlify.toml", "rb") as file:
               config = tomllib.load(file)
-          assert config["build"]["base"]
-          assert config["build"]["command"]
-          assert config["build"]["publish"]
-          assert len(config.get("redirects", [])) >= 1
+          assert config["build"]["base"] == "frontend"
+          assert config["build"]["publish"] == "build"
+          assert any(rule["from"] == "/api/*" for rule in config["redirects"])
           print("Netlify TOML parsed.")
           PY
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Build production frontend
+        working-directory: frontend
+        run: npm run build
