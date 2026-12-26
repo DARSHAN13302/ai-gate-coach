@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: gate-coach-vite-migration-${{ github.ref }}
@@ -61,23 +61,14 @@ jobs:
           print("Netlify TOML validated.")
           PY
 
-      - name: Regenerate the lockfile from the Vite manifest
-        run: npm install --package-lock-only --ignore-scripts --no-audit
-
-      - name: Apply non-major security remediations
-        shell: bash
-        run: |
-          set +e
-          npm audit fix
-          audit_fix_exit=$?
-          set -e
-          echo "Non-force npm audit fix exit code: $audit_fix_exit"
-
       - name: Validate reproducible install
         run: npm ci
 
       - name: Run browser-local progress unit tests
         run: npm test
+
+      - name: Audit committed production dependencies
+        run: npm audit --audit-level=moderate
 
       - name: Build production frontend
         run: npm run build
@@ -119,18 +110,3 @@ jobs:
               output.write(f"\n**Total:** {counts.get('total', 0)}\n")
           PY
 
-      - name: Commit generated lockfile on the isolated migration branch
-        if: github.event_name == 'push' && github.ref_name == 'migration/vite-gate-coach'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd ..
-          if git diff --quiet -- frontend/package-lock.json; then
-            echo "The generated lockfile is already current."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/package-lock.json
-          git commit -m "build: generate Vite frontend lockfile"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
