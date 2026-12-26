@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
 import { STUDY_NOTES } from '../data/gateKnowledgeBase';
 import { syllabusData, SYLLABUS_TOTAL_TOPICS } from '../data/syllabusData';
@@ -8,6 +8,13 @@ import { loadProgress, saveSyllabusTopic } from '../utils/progressStore.mjs';
 const Syllabus = () => {
   const [checked, setChecked] = useState(() => loadProgress().syllabusChecked);
   const [storageWarning, setStorageWarning] = useState(false);
+
+  useEffect(() => {
+    const syncFromAnotherTab = () => setChecked(loadProgress().syllabusChecked);
+    window.addEventListener('storage', syncFromAnotherTab);
+    return () => window.removeEventListener('storage', syncFromAnotherTab);
+  }, []);
+
   const [expandedTopic, setExpandedTopic] = useState(null);
   const [studyNote, setStudyNote] = useState({});
   const [loadingNote, setLoadingNote] = useState({});
