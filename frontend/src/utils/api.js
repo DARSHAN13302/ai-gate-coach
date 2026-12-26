@@ -1,12 +1,12 @@
 import axios from 'axios';
 
 // Determine the base URL based on environment
-const isProduction = window.location.hostname !== 'localhost' && 
+const isProduction = window.location.hostname !== 'localhost' &&
                      window.location.hostname !== '127.0.0.1';
 
 // Use live backend URL when deployed, localhost for development
 const DEVELOPMENT_API_URL = 'http://localhost:5000/api';
-const PRODUCTION_API_URL = 'https://ai-gate-coach-backend.onrender.com/api';
+const PRODUCTION_API_URL = process.env.REACT_APP_API_BASE_URL || '/api';
 
 const baseURL = isProduction ? PRODUCTION_API_URL : DEVELOPMENT_API_URL;
 
