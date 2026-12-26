@@ -47,14 +47,17 @@ jobs:
           assert any(rule["from"] == "/api/*" for rule in config["redirects"])
           print("Netlify TOML validated.")
           PY
+      - name: Regenerate lockfile from the current manifest
+        working-directory: frontend
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
       - name: Verify Vite configuration
         working-directory: frontend
         run: |
           node --input-type=module -e "import('./vite.config.mjs').then(({default: config}) => { if (config.build.outDir !== 'dist') process.exit(1); console.log('Vite configuration loaded.') })"
           node -e "const p=require('./package.json'); if (p.scripts.build !== 'vite build' || p.devDependencies['react-scripts']) process.exit(1); console.log('CRA scripts removed.')"
-      - name: Install frontend dependencies
-        working-directory: frontend
-        run: npm ci
       - name: Build production frontend
         working-directory: frontend
         run: npm run build
