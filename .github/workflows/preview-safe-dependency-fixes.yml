@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: gate-coach-safe-dependency-preview
+  cancel-in-progress: true
+
 jobs:
   safe-fix-preview:
     if: github.ref_name == 'security/preview-safe-npm-fixes'
@@ -83,7 +87,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git -C .. diff --quiet -- package-lock.json package.json; then
+          if git -C .. diff --quiet -- frontend/package-lock.json frontend/package.json; then
             echo "No package manifest or lockfile changes were produced."
             exit 0
           fi
