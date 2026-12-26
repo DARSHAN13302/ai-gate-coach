@@ -55,26 +55,6 @@ export const apiHelpers = {
     return response.data;
   },
 
-  async getProgress() {
-    const response = await api.get('/progress');
-    return response.data;
-  },
-
-  async updateSyllabus(topicKey, checked) {
-    const response = await api.post('/progress/syllabus', { topicKey, checked });
-    return response.data;
-  },
-
-  async updateWeakTopics(subject, correct) {
-    const response = await api.post('/progress/weak-topics', { subject, correct });
-    return response.data;
-  },
-
-  async getProgressSummary() {
-    const response = await api.get('/progress/summary');
-    return response.data;
-  },
-
   async getPYQs(year) {
     const response = await api.get(`/questions/pyq/${year}`);
     return response.data;
