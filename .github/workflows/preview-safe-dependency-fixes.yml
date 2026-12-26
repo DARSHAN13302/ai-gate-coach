@@ -1,0 +1,93 @@
+name: Preview safe GATE Coach dependency fixes
+
+on:
+  push:
+    branches:
+      - "security/preview-safe-npm-fixes"
+    paths:
+      - ".github/workflows/preview-safe-dependency-fixes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  safe-fix-preview:
+    if: github.ref_name == 'security/preview-safe-npm-fixes'
+    name: Apply non-major fixes and verify production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install current lockfile
+        run: npm ci
+
+      - name: Apply npm's non-force fixes only
+        shell: bash
+        run: |
+          set +e
+          npm audit fix
+          fix_exit=$?
+          set -e
+          echo "Non-force npm audit fix exit code: $fix_exit"
+          echo "No --force option was used."
+
+      - name: Validate lockfile with a clean install
+        run: npm ci
+
+      - name: Build production frontend
+        run: npm run build
+
+      - name: Summarize residual advisories
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > "$RUNNER_TEMP/npm-audit-after.json"
+          audit_exit=$?
+          set -e
+          echo "Post-fix npm audit exit code: $audit_exit"
+          AUDIT_JSON="$RUNNER_TEMP/npm-audit-after.json" python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path(os.environ["AUDIT_JSON"]).read_text())
+          meta = report.get("metadata", {}).get("vulnerabilities", {})
+          print("Post-fix vulnerability counts:", json.dumps(meta, sort_keys=True))
+          for name, item in sorted(report.get("vulnerabilities", {}).items()):
+              via = []
+              for entry in item.get("via", []):
+                  if isinstance(entry, dict):
+                      via.append(entry.get("title", entry.get("name", "advisory")))
+                  else:
+                      via.append(str(entry))
+              print(
+                  f"{item.get('severity','unknown').upper()} {name} "
+                  f"direct={item.get('isDirect', False)} "
+                  f"range={item.get('range','')} "
+                  f"via={'; '.join(via)}"
+              )
+          PY
+
+      - name: Commit safe lockfile changes on this isolated branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git -C .. diff --quiet -- package-lock.json package.json; then
+            echo "No package manifest or lockfile changes were produced."
+            exit 0
+          fi
+          git -C .. config user.name "github-actions[bot]"
+          git -C .. config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .. add frontend/package.json frontend/package-lock.json
+          git -C .. commit -m "fix(deps): apply non-major npm audit remediations"
+          git -C .. push origin "HEAD:${GITHUB_REF_NAME}"
