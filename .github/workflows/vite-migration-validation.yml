@@ -9,6 +9,7 @@ on:
       - "render.yaml"
       - "render.static.yaml"
       - "netlify.toml"
+      - ".github/workflows/vite-migration-validation.yml"
   pull_request:
     branches: [main]
     paths:
@@ -16,6 +17,7 @@ on:
       - "render.yaml"
       - "render.static.yaml"
       - "netlify.toml"
+      - ".github/workflows/vite-migration-validation.yml"
   workflow_dispatch:
 
 permissions:
@@ -91,6 +93,21 @@ jobs:
           report = json.loads(Path(os.environ["AUDIT_JSON"]).read_text())
           counts = report.get("metadata", {}).get("vulnerabilities", {})
           print("Vite frontend audit counts:", json.dumps(counts, sort_keys=True))
+          for name, item in sorted(report.get("vulnerabilities", {}).items()):
+              fix = item.get("fixAvailable", False)
+              if fix is True:
+                  fix_text = "available"
+              elif isinstance(fix, dict):
+                  fix_text = f"{fix.get('name', name)}@{fix.get('version', 'unspecified')}"
+                  if fix.get("isSemVerMajor"):
+                      fix_text += " (major)"
+              else:
+                  fix_text = "no automatic fix"
+              print(
+                  f"{item.get('severity', 'unknown').upper()} {name} "
+                  f"direct={item.get('isDirect', False)} "
+                  f"range={item.get('range', '')} fix={fix_text}"
+              )
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
               output.write("## GATE Coach Vite dependency audit\n\n")
               output.write("| Severity | Count |\n|---|---:|\n")
