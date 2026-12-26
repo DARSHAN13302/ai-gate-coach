@@ -1,0 +1,36 @@
+name: GATE Coach backend validation
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-validation.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-coach-backend-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.24.0"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install locked backend dependencies
+        run: npm ci
+      - name: Run backend proxy and health regression tests
+        run: npm test

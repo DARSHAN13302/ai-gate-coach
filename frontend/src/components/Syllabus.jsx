@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../utils/api';
 import { STUDY_NOTES } from '../data/gateKnowledgeBase';
 const syllabusData = [
   { 
@@ -169,29 +169,51 @@ const Syllabus = () => {
   const [studyNote, setStudyNote] = useState({});
   const [loadingNote, setLoadingNote] = useState({});
   const [loading, setLoading] = useState(true);
+  const [slow, setSlow] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
+    let active = true;
+    const slowTimer = window.setTimeout(() => {
+      if (active) setSlow(true);
+    }, 5000);
+
     const fetchProgress = async () => {
+      setLoading(true);
+      setLoadError('');
       try {
-        const response = await axios.get('/api/progress');
-        if (response.data && response.data.syllabusChecked) {
+        const response = await api.get('/progress');
+        if (active && response.data && response.data.syllabusChecked) {
           setChecked(response.data.syllabusChecked);
         }
       } catch (error) {
         console.error('Error fetching syllabus progress:', error);
+        if (active) {
+          setLoadError('Saved progress could not be loaded. You can still browse the full syllabus and retry the sync.');
+        }
       } finally {
-        setLoading(false);
+        window.clearTimeout(slowTimer);
+        if (active) {
+          setLoading(false);
+          setSlow(false);
+        }
       }
     };
-    fetchProgress();
-  }, []);
+
+    void fetchProgress();
+    return () => {
+      active = false;
+      window.clearTimeout(slowTimer);
+    };
+  }, [refreshKey]);
 
   const toggleTopic = async (key) => {
     const newChecked = { ...checked, [key]: !checked[key] };
     setChecked(newChecked);
     
     try {
-      await axios.post('/api/progress/syllabus', { topicKey: key, checked: newChecked[key] });
+      await api.post('/progress/syllabus', { topicKey: key, checked: newChecked[key] });
     } catch (error) {
       console.error('Error updating syllabus:', error);
     }
@@ -209,7 +231,7 @@ if (STUDY_NOTES[topic]) {
 }
     
     try {
-      const response = await axios.post('/api/ai/study-note', { topic, subject });
+      const response = await api.post('/ai/study-note', { topic, subject });
       setStudyNote(prev => ({ ...prev, [key]: response.data.note }));
     } catch (error) {
       console.error('Error generating study note:', error);
@@ -222,16 +244,27 @@ if (STUDY_NOTES[topic]) {
     }
   };
 
-  if (loading) {
-    return <div style={{ padding: 40, textAlign: 'center', color: '#94A3B8' }}>Loading syllabus...</div>;
-  }
-
   const totalTopics = syllabusData.reduce((sum, s) => sum + s.topics.length, 0);
   const completed = Object.values(checked).filter(v => v).length;
   const progress = Math.round((completed / totalTopics) * 100);
 
   return (
     <div style={{ padding: 24, maxWidth: 1200, margin: '0 auto' }}>
+      {loading && (
+        <div role="status" aria-live="polite" style={{ marginBottom: 16, padding: '10px 14px', borderRadius: 8, border: '1px solid #2C4A3C', background: '#101E19', color: '#A9C7B9', fontSize: 13 }}>
+          {slow
+            ? 'The study service is taking longer than usual to wake up. You can use the syllabus while saved progress syncs.'
+            : 'Syncing your saved syllabus progress…'}
+        </div>
+      )}
+      {loadError && (
+        <div role="alert" style={{ marginBottom: 16, padding: '12px 14px', borderRadius: 8, border: '1px solid #765338', background: '#241D18', color: '#F4C18B', fontSize: 13, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <span>{loadError}</span>
+          <button type="button" onClick={() => setRefreshKey(value => value + 1)} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #A66C3C', background: 'transparent', color: '#FFD3A5', cursor: 'pointer' }}>
+            Retry sync
+          </button>
+        </div>
+      )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
         <h2 style={{ color: '#E7F2EC' }}>📚 Syllabus</h2>
         <div style={{ color: '#94A3B8', fontSize: 14 }}>

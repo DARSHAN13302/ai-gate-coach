@@ -298,3 +298,5 @@ Return JSON: [{"q":"question","options":["A","B","C","D"],"answer":0,"explanatio
     res.status(500).json({ error: 'Failed to generate questions' });
   }
 });
+
+module.exports = router;
