@@ -6,6 +6,11 @@ require('dotenv').config();
 
 const app = express();
 
+// Render forwards client IPs through one trusted reverse-proxy hop. Trust only
+// that hop so express-rate-limit can key requests by client IP safely.
+// Do not trust every forwarded header from arbitrary clients.
+app.set('trust proxy', 1);
+
 // Security
 app.use(helmet());
 app.use(cors({
@@ -63,9 +68,14 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📝 Using in-memory storage`);
-});
+
+// Start the listener only when this file is executed directly. Tests can import
+// the Express app without binding a fixed port or leaving a listener running.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(`📝 Using in-memory storage`);
+  });
+}
 
 module.exports = app;
