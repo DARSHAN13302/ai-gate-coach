@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   safe-fix-preview:
+    if: github.ref_name == 'security/preview-safe-npm-fixes'
     name: Apply non-major fixes and verify production build
     runs-on: ubuntu-latest
     defaults:
