@@ -1,0 +1,37 @@
+name: Alternative hosting configuration validation
+
+on:
+  push:
+    paths:
+      - "render.yaml"
+      - "netlify.toml"
+      - ".github/workflows/hosting-config-validation.yml"
+  pull_request:
+    paths:
+      - "render.yaml"
+      - "netlify.toml"
+      - ".github/workflows/hosting-config-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Render Blueprint YAML
+        run: |
+          ruby -e 'require "yaml"; data = YAML.load_file("render.yaml", aliases: true); abort "services missing" unless data["services"].is_a?(Array) && !data["services"].empty?; puts "Render Blueprint YAML parsed."'
+      - name: Validate Netlify TOML
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          with open("netlify.toml", "rb") as file:
+              config = tomllib.load(file)
+          assert config["build"]["base"]
+          assert config["build"]["command"]
+          assert config["build"]["publish"]
+          assert len(config.get("redirects", [])) >= 1
+          print("Netlify TOML parsed.")
+          PY
