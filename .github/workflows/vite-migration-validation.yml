@@ -76,6 +76,9 @@ jobs:
       - name: Validate reproducible install
         run: npm ci
 
+      - name: Run browser-local progress unit tests
+        run: npm test
+
       - name: Build production frontend
         run: npm run build
 
