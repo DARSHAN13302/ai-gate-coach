@@ -1,7 +1,14 @@
 const assert = require('node:assert/strict');
-const { test } = require('node:test');
+const { after, test } = require('node:test');
 
+const originalNodeEnv = process.env.NODE_ENV;
+process.env.NODE_ENV = 'production';
 const app = require('./server');
+
+after(() => {
+  if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
+  else process.env.NODE_ENV = originalNodeEnv;
+});
 
 async function withServer(t, run) {
   const server = app.listen(0, '127.0.0.1');
@@ -35,7 +42,7 @@ test('health endpoint works when requests include a forwarded client IP', async 
   });
 });
 
-test('allows the production frontend origin and rejects an unrelated origin', async (t) => {
+test('allows the production frontend origin and omits CORS headers for unrelated origins', async (t) => {
   await withServer(t, async (baseUrl) => {
     const allowed = await fetch(`${baseUrl}/api/health`, {
       headers: { Origin: 'https://gate-coach-2027-frontend-r1mm.onrender.com' },
@@ -49,7 +56,7 @@ test('allows the production frontend origin and rejects an unrelated origin', as
   });
 });
 
-test('legacy progress API endpoints fail closed instead of exposing shared guest data', async (t) => {
+test('legacy progress endpoints fail closed instead of exposing shared guest data', async (t) => {
   await withServer(t, async (baseUrl) => {
     const cases = [
       ['GET', '/api/progress'],
@@ -78,7 +85,6 @@ test('AI endpoints apply a stricter per-IP rate limit than the general API', asy
       finalResponse = await fetch(`${baseUrl}/api/ai/rate-limit-check`);
     }
     assert.equal(finalResponse.status, 429);
-    const payload = await finalResponse.json();
-    assert.match(payload.error, /AI request limit reached/);
+    assert.match((await finalResponse.json()).error, /AI request limit reached/);
   });
 });
