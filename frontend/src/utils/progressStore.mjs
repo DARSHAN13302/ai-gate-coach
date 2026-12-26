@@ -32,7 +32,7 @@ function normalizeProgress(value) {
   const completedAt = {};
   if (isRecord(value.syllabusCompletedAt)) {
     for (const [key, date] of Object.entries(value.syllabusCompletedAt)) {
-      if (checked[key] === true && typeof date === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+      if (checked[key] === true && typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
         completedAt[key] = date;
       }
     }
@@ -117,7 +117,7 @@ function dayNumber(dateKey) {
 }
 
 function isCurrentWeek(dateKey, today = new Date()) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateKey)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return false;
   const todayKey = localDateKey(today);
   const mondayOffset = (today.getDay() + 6) % 7;
   const weekStart = dayNumber(todayKey) - mondayOffset;
