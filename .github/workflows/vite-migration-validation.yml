@@ -9,6 +9,7 @@ on:
       - "render.yaml"
       - "render.static.yaml"
       - "netlify.toml"
+      - ".github/workflows/vite-migration-validation.yml"
   pull_request:
     branches: [main]
     paths:
@@ -16,6 +17,7 @@ on:
       - "render.yaml"
       - "render.static.yaml"
       - "netlify.toml"
+      - ".github/workflows/vite-migration-validation.yml"
   workflow_dispatch:
 
 permissions:
