@@ -1,12 +1,13 @@
 import axios from 'axios';
 
-// Use a same-origin /api proxy on Vercel so browser requests do not depend
-// on cross-origin CORS configuration. Local development still targets Express.
+// Determine the base URL based on environment
 const isProduction = window.location.hostname !== 'localhost' &&
                      window.location.hostname !== '127.0.0.1';
 
+// Use live backend URL when deployed, localhost for development
 const DEVELOPMENT_API_URL = 'http://localhost:5000/api';
 const PRODUCTION_API_URL = process.env.REACT_APP_API_BASE_URL || '/api';
+
 const baseURL = isProduction ? PRODUCTION_API_URL : DEVELOPMENT_API_URL;
 
 // Create axios instance with default config
@@ -38,14 +39,17 @@ api.interceptors.response.use(
   },
   (error) => {
     if (error.response) {
+      // The request was made and the server responded with a status code
       console.error('❌ API Error Response:', {
         status: error.response.status,
         data: error.response.data,
         url: error.config?.url
       });
     } else if (error.request) {
+      // The request was made but no response was received
       console.error('❌ No Response from Server:', error.message);
     } else {
+      // Something happened in setting up the request
       console.error('❌ Request Setup Error:', error.message);
     }
     return Promise.reject(error);
@@ -54,54 +58,110 @@ api.interceptors.response.use(
 
 // Helper methods for common API calls
 export const apiHelpers = {
+  // AI Tutor
   async getTutorResponse(message, history = []) {
-    const response = await api.post('/ai/tutor', { message, history });
-    return response.data;
+    try {
+      const response = await api.post('/ai/tutor', { message, history });
+      return response.data;
+    } catch (error) {
+      console.error('Tutor API error:', error);
+      throw error;
+    }
   },
 
+  // Study Notes
   async getStudyNote(topic, subject) {
-    const response = await api.post('/ai/study-note', { topic, subject });
-    return response.data;
+    try {
+      const response = await api.post('/ai/study-note', { topic, subject });
+      return response.data;
+    } catch (error) {
+      console.error('Study note API error:', error);
+      throw error;
+    }
   },
 
+  // Generate Questions
   async generateQuestions(topic, count = 5) {
-    const response = await api.post('/ai/generate-questions', { topic, count });
-    return response.data;
+    try {
+      const response = await api.post('/ai/generate-questions', { topic, count });
+      return response.data;
+    } catch (error) {
+      console.error('Generate questions API error:', error);
+      throw error;
+    }
   },
 
+  // Progress Tracking
   async getProgress() {
-    const response = await api.get('/progress');
-    return response.data;
+    try {
+      const response = await api.get('/progress');
+      return response.data;
+    } catch (error) {
+      console.error('Progress API error:', error);
+      throw error;
+    }
   },
 
   async updateSyllabus(topicKey, checked) {
-    const response = await api.post('/progress/syllabus', { topicKey, checked });
-    return response.data;
+    try {
+      const response = await api.post('/progress/syllabus', { topicKey, checked });
+      return response.data;
+    } catch (error) {
+      console.error('Update syllabus API error:', error);
+      throw error;
+    }
   },
 
   async updateWeakTopics(subject, correct) {
-    const response = await api.post('/progress/weak-topics', { subject, correct });
-    return response.data;
+    try {
+      const response = await api.post('/progress/weak-topics', { subject, correct });
+      return response.data;
+    } catch (error) {
+      console.error('Update weak topics API error:', error);
+      throw error;
+    }
   },
 
   async getProgressSummary() {
-    const response = await api.get('/progress/summary');
-    return response.data;
+    try {
+      const response = await api.get('/progress/summary');
+      return response.data;
+    } catch (error) {
+      console.error('Progress summary API error:', error);
+      throw error;
+    }
   },
 
+  // PYQs and Questions
   async getPYQs(year) {
-    const response = await api.get(`/questions/pyq/${year}`);
-    return response.data;
+    try {
+      const response = await api.get(`/questions/pyq/${year}`);
+      return response.data;
+    } catch (error) {
+      console.error('PYQ API error:', error);
+      throw error;
+    }
   },
 
   async getMockQuestions(count = 10, subjects = []) {
-    const response = await api.post('/questions/mock', { count, subjects });
-    return response.data;
+    try {
+      const response = await api.post('/questions/mock', { count, subjects });
+      return response.data;
+    } catch (error) {
+      console.error('Mock questions API error:', error);
+      throw error;
+    }
   },
 
+  // Health Check
   async healthCheck() {
-    const response = await api.get('/health');
-    return response.data;
+    try {
+      const response = await api.get('/health');
+      return response.data;
+    } catch (error) {
+      console.error('Health check API error:', error);
+      throw error;
+    }
   }
 };
 
