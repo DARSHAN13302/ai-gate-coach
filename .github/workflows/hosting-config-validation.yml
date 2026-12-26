@@ -29,7 +29,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Validate Render Blueprint YAML
         run: |
-          ruby -e 'require "yaml"; data = YAML.load_file("render.yaml", aliases: true); abort "services missing" unless data["services"].is_a?(Array) && !data["services"].empty?; static = data["services"].find { |service| service["name"] == "gate-coach-2027-frontend" }; abort "static frontend missing" unless static && static["runtime"] == "static"; puts "Render Blueprint YAML parsed."
+          ruby -e 'require "yaml"; data = YAML.load_file("render.yaml", aliases: true); abort "services missing" unless data["services"].is_a?(Array) && !data["services"].empty?; static = data["services"].find { |service| service["name"] == "gate-coach-2027-frontend" }; abort "static frontend missing" unless static && static["runtime"] == "static"; puts "Render Blueprint YAML parsed."'
       - name: Validate Netlify TOML
         run: |
           python3 - <<'PY'
