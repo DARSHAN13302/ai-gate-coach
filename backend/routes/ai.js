@@ -1,4 +1,5 @@
 const express = require('express');
+const { generateContent } = require('../utils/gemini');
 const router = express.Router();
 
 // ============================================================
@@ -297,5 +298,3 @@ Return JSON: [{"q":"question","options":["A","B","C","D"],"answer":0,"explanatio
     res.status(500).json({ error: 'Failed to generate questions' });
   }
 });
-
-module.exports = router;
