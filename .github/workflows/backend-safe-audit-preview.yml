@@ -33,6 +33,9 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
+      - name: Regenerate lockfile from the updated manifest
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+
       - name: Install current lockfile
         run: npm ci
 
