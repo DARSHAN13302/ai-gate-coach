@@ -1,0 +1,107 @@
+name: GATE Coach Vite migration validation
+
+on:
+  push:
+    branches:
+      - "migration/vite-gate-coach"
+    paths:
+      - "frontend/**"
+      - "render.yaml"
+      - "render.static.yaml"
+      - "netlify.toml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - "render.yaml"
+      - "render.static.yaml"
+      - "netlify.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gate-coach-vite-migration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.ref_name == 'migration/vite-gate-coach' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.24.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Validate migration inputs and hosting outputs
+        run: |
+          test -s index.html
+          test -s vite.config.mjs
+          node -e "const p=require('./package.json'); if (!p.scripts || p.scripts.build !== 'vite build') process.exit(1); if (p.devDependencies?.['react-scripts']) process.exit(1); console.log('Vite entrypoint and scripts verified.')"
+          cd ..
+          ruby -e 'require "yaml"; ["render.yaml", "render.static.yaml"].each { |path| data = YAML.load_file(path, aliases: true); abort "#{path}: services missing" unless data["services"].is_a?(Array) && !data["services"].empty? }; site = YAML.load_file("render.static.yaml", aliases: true)["services"].find { |service| service["name"] == "gate-coach-2027-frontend" }; abort "Render static publish path must be dist" unless site && site["staticPublishPath"] == "dist"; abort "Render API route missing" unless site["routes"].any? { |route| route["source"] == "/api/*" }; puts "Render Blueprint YAML validated."'
+          python3 - <<'PY'
+          import tomllib
+          with open("netlify.toml", "rb") as file:
+              config = tomllib.load(file)
+          assert config["build"]["base"] == "frontend"
+          assert config["build"]["publish"] == "dist"
+          assert any(rule["from"] == "/api/*" for rule in config["redirects"])
+          print("Netlify TOML validated.")
+          PY
+
+      - name: Regenerate the lockfile from the Vite manifest
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+
+      - name: Validate reproducible install
+        run: npm ci
+
+      - name: Build production frontend
+        run: npm run build
+
+      - name: Report remaining dependency advisories
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > "$RUNNER_TEMP/npm-audit-vite.json"
+          audit_exit=$?
+          set -e
+          echo "npm audit exit code: $audit_exit"
+          AUDIT_JSON="$RUNNER_TEMP/npm-audit-vite.json" python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path(os.environ["AUDIT_JSON"]).read_text())
+          counts = report.get("metadata", {}).get("vulnerabilities", {})
+          print("Vite frontend audit counts:", json.dumps(counts, sort_keys=True))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
+              output.write("## GATE Coach Vite dependency audit\n\n")
+              output.write("| Severity | Count |\n|---|---:|\n")
+              for level in ("critical", "high", "moderate", "low", "info"):
+                  output.write(f"| {level.title()} | {counts.get(level, 0)} |\n")
+              output.write(f"\n**Total:** {counts.get('total', 0)}\n")
+          PY
+
+      - name: Commit generated lockfile on the isolated migration branch
+        if: github.event_name == 'push' && github.ref_name == 'migration/vite-gate-coach'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ..
+          if git diff --quiet -- frontend/package-lock.json; then
+            echo "The generated lockfile is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/package-lock.json
+          git commit -m "build: generate Vite frontend lockfile"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
